@@ -18,6 +18,12 @@ print(gc_content("ATGCGCTA"))          # 50.0
 print(reverse_complement("ATGCGCTA"))  # TAGCGCAT
 ```
 
+### FASTA analysis
+
+```bash
+python src/fasta_analysis.py data/example.fasta 9
+```
+
 ## Installation
 
 ```bash
