@@ -6,6 +6,8 @@ Simple Python tools for DNA sequence analysis.
 
 - GC content calculation
 - Reverse complement
+- ORF finding (forward strand, three reading frames)
+- FASTA file analysis (length and GC content per sequence)
 
 ## Usage
 
