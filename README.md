@@ -1,2 +1,27 @@
-# dna-sequence-toolkit
-Simple Python tools for DNA sequence analysis
+# DNA Sequence Toolkit
+
+Simple Python tools for DNA sequence analysis.
+
+## Features
+
+- GC content calculation
+- Reverse complement
+
+## Usage
+
+```python
+from src.sequence_tools import gc_content, reverse_complement
+
+print(gc_content("ATGCGCTA"))          # 50.0
+print(reverse_complement("ATGCGCTA"))  # TAGCGCAT
+```
+
+## Installation
+
+```bash
+git clone https://github.com/BuketOkyay/dna-sequence-toolkit.git
+cd dna-sequence-toolkit
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
