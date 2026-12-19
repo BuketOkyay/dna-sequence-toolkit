@@ -1,6 +1,6 @@
 import pytest
 
-from sequence_tools import find_orfs, gc_content, reverse_complement
+from sequence_tools import find_orfs, find_orfs_both_strands, gc_content, reverse_complement
 
 
 def test_gc_content_basic():
@@ -43,3 +43,18 @@ def test_find_orfs_no_stop_codon():
 
 def test_find_orfs_second_frame():
     assert find_orfs("CATGAAATAG", min_length=9) == [(2, 10, 2)]
+
+
+def test_reverse_complement_unknown_base():
+    assert reverse_complement("ATNG") == "CNAT"
+
+
+def test_find_orfs_both_strands_forward():
+    result = find_orfs_both_strands("ATGAAATTTGGGCCCTAA", min_length=9)
+    assert result == [(1, 18, "+", 1)]
+
+
+def test_find_orfs_both_strands_reverse():
+    # Bu dizi, yukarıdaki dizinin ters tamamlayıcısıdır
+    result = find_orfs_both_strands("TTAGGGCCCAAATTTCAT", min_length=9)
+    assert result == [(1, 18, "-", 1)]

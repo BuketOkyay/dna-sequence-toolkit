@@ -6,7 +6,7 @@ Simple Python tools for DNA sequence analysis.
 
 - GC content calculation
 - Reverse complement
-- ORF finding (forward strand, three reading frames)
+- ORF finding on both strands (six reading frames)
 - FASTA file analysis (length and GC content per sequence)
 - Longest ORF detection with protein translation
 - NCBI sequence download (Entrez)
@@ -25,7 +25,7 @@ Simple Python tools for DNA sequence analysis.
 
 - GC content calculation
 - Reverse complement
-- ORF finding (forward strand, three reading frames)
+- ORF finding on both strands (six reading frames)
 - FASTA file analysis (length, GC content and ORF count per sequence)
 - Longest ORF detection with protein translation
 - NCBI sequence download (Entrez)

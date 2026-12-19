@@ -11,9 +11,9 @@ def gc_content(seq: str) -> float:
 
 
 def reverse_complement(seq: str) -> str:
-    """DNA dizisinin ters tamamlayıcısını döndürür."""
+    """DNA dizisinin ters tamamlayıcısını döndürür. Bilinmeyen bazlar N olur."""
     complement = {"A": "T", "T": "A", "G": "C", "C": "G"}
-    return "".join(complement[base] for base in reversed(seq.upper()))
+    return "".join(complement.get(base, "N") for base in reversed(seq.upper()))
 
 
 def find_orfs(seq: str, min_length: int = 30) -> list[tuple[int, int, int]]:
@@ -37,6 +37,23 @@ def find_orfs(seq: str, min_length: int = 30) -> list[tuple[int, int, int]]:
                         break
             i += 3
     return orfs
+
+
+def find_orfs_both_strands(
+    seq: str, min_length: int = 30
+) -> list[tuple[int, int, str, int]]:
+    """Her iki iplikte ORF'ları bulur.
+
+    Her ORF için (başlangıç, bitiş, iplik, çerçeve) döndürür.
+    Konumlar her zaman ileri ipliğe göre ve 1'den başlar.
+    İplik "+" (ileri) veya "-" (ters) olur.
+    """
+    seq = seq.upper()
+    length = len(seq)
+    results = [(s, e, "+", f) for s, e, f in find_orfs(seq, min_length)]
+    for s, e, f in find_orfs(reverse_complement(seq), min_length):
+        results.append((length - e + 1, length - s + 1, "-", f))
+    return results
 
 
 if __name__ == "__main__":
