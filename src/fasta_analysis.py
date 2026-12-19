@@ -1,16 +1,23 @@
 import sys
 
 from Bio import SeqIO
+from Bio.Seq import Seq
 
 from sequence_tools import find_orfs, gc_content
 
 
 def analyze_fasta(path: str, min_orf_length: int = 30) -> None:
-    """FASTA dosyasındaki her dizi için uzunluk, GC yüzdesi ve ORF sayısı yazdırır."""
+    """FASTA dosyasındaki her dizi için uzunluk, GC yüzdesi ve ORF bilgisi yazdırır."""
     for record in SeqIO.parse(path, "fasta"):
         seq = str(record.seq)
         orfs = find_orfs(seq, min_length=min_orf_length)
         print(f"{record.id}: {len(seq)} bp, GC {gc_content(seq):.2f}%, {len(orfs)} ORF")
+        if orfs:
+            start, end, frame = max(orfs, key=lambda orf: orf[1] - orf[0])
+            orf_seq = seq[start - 1:end]
+            protein = Seq(orf_seq).translate(to_stop=True)
+            print(f"  En uzun ORF: {start}-{end} (çerçeve {frame}), {len(orf_seq)} bp")
+            print(f"  Protein ({len(protein)} aa): {protein}")
 
 
 if __name__ == "__main__":
