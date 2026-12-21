@@ -1,4 +1,4 @@
-import sys
+import argparse
 
 from Bio import SeqIO
 from Bio.Seq import Seq
@@ -22,9 +22,21 @@ def analyze_fasta(path: str, min_orf_length: int = 30) -> None:
             print(f"  Protein ({len(protein)} aa): {protein}")
 
 
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="FASTA dosyasındaki dizileri analiz eder: uzunluk, GC yüzdesi ve ORF'lar."
+    )
+    parser.add_argument("fasta", help="Analiz edilecek FASTA dosyası")
+    parser.add_argument(
+        "-m",
+        "--min-orf",
+        type=int,
+        default=30,
+        help="Minimum ORF uzunluğu (varsayılan: 30)",
+    )
+    args = parser.parse_args()
+    analyze_fasta(args.fasta, args.min_orf)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3):
-        print("Kullanım: python src/fasta_analysis.py <fasta_dosyası> [min_orf_uzunluğu]")
-        sys.exit(1)
-    min_len = int(sys.argv[2]) if len(sys.argv) == 3 else 30
-    analyze_fasta(sys.argv[1], min_len)
+    main()
