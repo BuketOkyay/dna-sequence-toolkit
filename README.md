@@ -47,6 +47,14 @@ python src/fasta_analysis.py data/example.fasta --min-orf 9
 
 `--min-orf` sets the minimum ORF length (default: 30). Run `python src/fasta_analysis.py --help` to see all options.
 
+To also save the results as a CSV table (one row per sequence), add `--csv`:
+
+```bash
+python src/fasta_analysis.py data/example.fasta --csv results.csv
+```
+
+The CSV columns are easy to read in R or Excel. If no ORF is found, the ORF columns are left empty.
+
 ### Download a sequence from NCBI
 
 ```bash
