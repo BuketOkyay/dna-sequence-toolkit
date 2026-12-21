@@ -1,8 +1,9 @@
+import csv
 import sys
 
 import pytest
 
-from fasta_analysis import analyze_fasta, main
+from fasta_analysis import analyze_fasta, main, write_csv
 
 # 66 bp: ATG + 20 x GCC + TAA, yani tek bir bilinen ORF içeren yapay dizi
 TEST_SEQ = "ATG" + "GCC" * 20 + "TAA"
@@ -50,3 +51,34 @@ def test_cli_without_file_exits_with_error(monkeypatch):
     with pytest.raises(SystemExit) as exc:
         main()
     assert exc.value.code == 2
+
+
+def test_write_csv_contains_expected_values(fasta_file, tmp_path):
+    out = tmp_path / "out.csv"
+    write_csv(str(fasta_file), str(out))
+    rows = list(csv.DictReader(out.open()))
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["id"] == "seq1"
+    assert row["length_bp"] == "66"
+    assert int(row["orf_count"]) >= 1
+    assert row["longest_orf_length_bp"] == "66"
+    assert row["protein_length_aa"] == "21"
+
+
+def test_write_csv_leaves_orf_columns_empty_when_no_orf(fasta_file, tmp_path):
+    out = tmp_path / "out.csv"
+    write_csv(str(fasta_file), str(out), min_orf_length=1000)
+    row = list(csv.DictReader(out.open()))[0]
+    assert row["orf_count"] == "0"
+    assert row["longest_orf_start"] == ""
+    assert row["protein_length_aa"] == ""
+
+
+def test_cli_csv_option_writes_file(fasta_file, tmp_path, capsys, monkeypatch):
+    out = tmp_path / "cli.csv"
+    monkeypatch.setattr(sys, "argv", ["fasta_analysis.py", str(fasta_file), "--csv", str(out)])
+    main()
+    assert out.exists()
+    assert out.read_text().startswith("id,length_bp,gc_percent")
+    assert "CSV yazıldı" in capsys.readouterr().out
