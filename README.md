@@ -42,8 +42,10 @@ print(reverse_complement("ATGCGCTA"))  # TAGCGCAT
 ### FASTA analysis
 
 ```bash
-python src/fasta_analysis.py data/example.fasta 9
+python src/fasta_analysis.py data/example.fasta --min-orf 9
 ```
+
+`--min-orf` sets the minimum ORF length (default: 30). Run `python src/fasta_analysis.py --help` to see all options.
 
 ### Download a sequence from NCBI
 
