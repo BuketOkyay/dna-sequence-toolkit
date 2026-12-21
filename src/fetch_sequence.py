@@ -1,12 +1,22 @@
+import os
 import sys
 
 from Bio import Entrez, SeqIO
 
-Entrez.email = "bkt.okyay@gmail.com"  # kendi e-posta adresinizi yazın
+
+def get_email() -> str:
+    """NCBI için e-posta adresini NCBI_EMAIL ortam değişkeninden okur."""
+    email = os.environ.get("NCBI_EMAIL")
+    if not email:
+        print("Hata: NCBI_EMAIL ortam değişkeni tanımlı değil.")
+        print('Örnek: export NCBI_EMAIL="adresiniz@ornek.com"')
+        sys.exit(1)
+    return email
 
 
 def fetch_fasta(accession: str, out_path: str) -> None:
     """NCBI nükleotit veritabanından bir kaydı FASTA olarak indirir."""
+    Entrez.email = get_email()
     with Entrez.efetch(db="nucleotide", id=accession, rettype="fasta", retmode="text") as handle:
         record = SeqIO.read(handle, "fasta")
     SeqIO.write(record, out_path, "fasta")
