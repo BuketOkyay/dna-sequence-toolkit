@@ -61,6 +61,14 @@ The CSV columns are easy to read in R or Excel. If no ORF is found, the ORF colu
 python src/fetch_sequence.py NM_000207 data/insulin.fasta
 ```
 
+NCBI asks for an email address with every request. Set it once as an environment variable before downloading:
+
+```bash
+export NCBI_EMAIL="your.email@example.com"
+```
+
+To make it permanent, add that line to `~/.bashrc`.
+
 ## Installation
 
 ```bash
